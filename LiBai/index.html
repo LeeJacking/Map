@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李白足迹交互式地图</title>
+    <meta name="description" content="以交互地图呈现李白一生的重要游历节点、路线与相关诗文。">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+    <script>
+        if (!window.echarts) {
+            document.write('<script src="https://unpkg.com/echarts@5.5.1/dist/echarts.min.js"><\\/script>');
+        }
+    </script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="hero-kicker">Interactive Chronicle</p>
+                <h1>李白足迹交互式地图</h1>
+                <p class="hero-desc">
+                    从蜀地少年到晚年东归，用地图、路线与时间轴重看诗仙一生的流动轨迹。
+                </p>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span id="visible-place-count">0</span>
+                    <label>当前可见地点</label>
+                </div>
+                <div class="stat-card">
+                    <span id="visible-route-count">0</span>
+                    <label>当前可见路线</label>
+                </div>
+                <div class="stat-card">
+                    <span id="current-stage-name">全程</span>
+                    <label>时间轴焦点</label>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-grid">
+            <section class="map-panel">
+                <div class="panel-topbar">
+                    <div>
+                        <p class="panel-label">地图视图</p>
+                        <h2>游历路径与关键节点</h2>
+                    </div>
+                    <div class="timeline-box">
+                        <div class="timeline-header">
+                            <label for="year-range">年份筛选</label>
+                            <strong id="year-label">762年</strong>
+                        </div>
+                        <input id="year-range" type="range" min="705" max="762" value="762" step="1">
+                        <div class="timeline-actions">
+                            <button id="play-btn" type="button">自动播放</button>
+                            <button id="reset-btn" type="button">查看全程</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="legend" id="legend"></div>
+                <div id="main" class="map-canvas" aria-label="李白足迹地图"></div>
+                <p class="panel-note" id="status-note">
+                    支持滚轮缩放、拖拽平移；悬停或点击地点可查看生平事件与诗句。
+                </p>
+            </section>
+
+            <aside class="side-panel">
+                <section class="side-card">
+                    <p class="panel-label">阶段总览</p>
+                    <h2>人生旅程</h2>
+                    <ul id="stage-list" class="stage-list"></ul>
+                </section>
+
+                <section class="side-card">
+                    <p class="panel-label">当前焦点</p>
+                    <h2>地点信息</h2>
+                    <article id="focus-card" class="focus-card">
+                        <h3>等待选择地点</h3>
+                        <p>拖动时间轴或点击地图上的圆点，查看该地点对应的年份、事件与诗句。</p>
+                    </article>
+                </section>
+
+                <section class="side-card">
+                    <p class="panel-label">路线提示</p>
+                    <h2>当前路线</h2>
+                    <div id="route-card" class="route-card">
+                        <p>时间轴移动后，这里会显示当前阶段最后一段路线信息。</p>
+                    </div>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <script src="js/map.js" defer></script>
+</body>
+</html>
